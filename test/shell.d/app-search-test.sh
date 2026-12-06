@@ -123,7 +123,7 @@ assert(
 )
 
 assert(
-  appLibraryQml.includes('command: ["bash", "-c", root.hiddenEntryScanCommand()]') &&
+  appLibraryQml.includes('command: ["bash", "-c", root.desktopEntryScanCommand()]') &&
     appLibraryQml.includes('command: ["bash", "-c", root.iconIndexScanCommand()]') &&
     !appLibraryQml.includes('"-lc"'),
   'app library scans avoid login shells whose profile activation retriggers the desktop-entry watcher'
