@@ -21,7 +21,7 @@
   //                  installed instead of vanishing from the list.
 
   // Root Menu
-  "apps": {"icon":"󰀻","label":"Apps","aliases":["app","applications"],"provider":"apps","action":"omarchy-shell omarchy.menu apps"},
+  "apps": {"icon":"󰀻","label":"Apps","aliases":["app","applications"],"provider":"apps","action":"omarchy-shell omarchy.dock apps"},
   "style": {"icon":"","label":"Style"},
   "setup": {"icon":"","label":"Setup","aliases":["settings"]},
   "about": {"icon":"","label":"About","action":"omarchy-launch-about"},
@@ -47,6 +47,21 @@
   "style.bar.position.bottom": {"icon":"󰁅","label":"Bottom","action":"omarchy-bar position bottom"},
   "style.bar.position.left": {"icon":"󰁍","label":"Left","action":"omarchy-bar position left"},
   "style.bar.position.right": {"icon":"󰁔","label":"Right","action":"omarchy-bar position right"},
+  "style.dock": {"icon":"󱂩","label":"Dock"},
+  "style.dock.visibility": {"icon":"󰈈","label":"Visibility"},
+  "style.dock.visibility.always": {"icon":"󰈈","label":"Show Dock","checked":"[[ $(omarchy-dock visibility) == \"always\" ]]","action":"omarchy-dock visibility always"},
+  "style.dock.visibility.first-app": {"icon":"󰖯","label":"Hide Dock on App","checked":"[[ $(omarchy-dock visibility) == \"first-app\" ]]","action":"omarchy-dock visibility first-app"},
+  "style.dock.visibility.hidden": {"icon":"󰈉","label":"Hide Dock","checked":"[[ $(omarchy-dock visibility) == \"hidden\" ]]","action":"omarchy-dock visibility hidden"},
+  "style.dock.visibility.off": {"icon":"󰅖","label":"Disable Dock","checked":"[[ $(omarchy-dock visibility) == \"off\" ]]","action":"omarchy-dock visibility off"},
+  "style.dock.background": {"icon":"󰂵","label":"Background"},
+  "style.dock.background.auto": {"icon":"󰁨","label":"Auto","checked":"[[ $(omarchy-dock background) == \"auto\" ]]","action":"omarchy-dock background auto"},
+  "style.dock.background.glassy": {"icon":"󰂵","label":"Glassy","checked":"[[ $(omarchy-dock background) == \"glassy\" ]]","action":"omarchy-dock background glassy"},
+  "style.dock.background.clear": {"icon":"󰝣","label":"Clear","checked":"[[ $(omarchy-dock background) == \"none\" ]]","action":"omarchy-dock background none"},
+  "style.dock.position": {"icon":"","label":"Position"},
+  "style.dock.position.top": {"icon":"󰁝","label":"Top","when":"[[ $(omarchy-bar position) != \"top\" ]] || omarchy-toggle-enabled bar-off","checked":"[[ $(omarchy-dock position) == \"top\" ]]","action":"omarchy-dock position top"},
+  "style.dock.position.bottom": {"icon":"󰁅","label":"Bottom","when":"[[ $(omarchy-bar position) != \"bottom\" ]] || omarchy-toggle-enabled bar-off","checked":"[[ $(omarchy-dock position) == \"bottom\" ]]","action":"omarchy-dock position bottom"},
+  "style.dock.position.left": {"icon":"󰁍","label":"Left","when":"[[ $(omarchy-bar position) != \"left\" ]] || omarchy-toggle-enabled bar-off","checked":"[[ $(omarchy-dock position) == \"left\" ]]","action":"omarchy-dock position left"},
+  "style.dock.position.right": {"icon":"󰁔","label":"Right","when":"[[ $(omarchy-bar position) != \"right\" ]] || omarchy-toggle-enabled bar-off","checked":"[[ $(omarchy-dock position) == \"right\" ]]","action":"omarchy-dock position right"},
 
   // Setup
   "setup.monitors": {"icon":"󰍹","label":"Monitors","action":"omarchy-launch-config-editor \"$HOME/.config/hypr/monitors.lua\""},

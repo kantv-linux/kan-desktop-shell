@@ -59,5 +59,16 @@
       ]
     }
   },
+  "dock": {
+    "position": "bottom",
+    "background": "auto",
+    "pinned": [
+      "io.github.lgse.Strata",
+      "omarchy-browser",
+      "foot",
+      "vlc",
+      "imv"
+    ]
+  },
   "plugins": []
 }
