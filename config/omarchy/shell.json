@@ -65,9 +65,16 @@
     "pinned": [
       "io.github.lgse.Strata",
       "omarchy-browser",
+      "Firefox",
       "foot",
       "vlc",
-      "imv"
+      "imv",
+      "gimp",
+      "org.wireshark.Wireshark",
+      "gmail",
+      "google-maps",
+      "youtube",
+      "x"
     ]
   },
   "plugins": []
