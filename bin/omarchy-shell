@@ -65,7 +65,10 @@ socket_id=$(printf '%s\n%s' "$OMARCHY_PATH/shell" "${WAYLAND_DISPLAY:-}" | md5su
 socket="${XDG_RUNTIME_DIR:-/run/user/$UID}/omarchy-shell-${socket_id:0:16}.sock"
 request="$*"
 echo "omarchy-shell: args=$request socket=$socket exists=$(test -S $socket && echo Y || echo N)" >> /tmp/theme-debug.log 2>&1
-if [[ -S $socket && $request != *$'\x1e'* && $request != *$'\x1f'* ]]; then
+# socat 起不来（缺失/装载失败，例如 libreadline 未链 terminfo）时 socket
+# 快路径走不通，直接落到下面的 qs ipc，而不是把装载错误报成"无响应"。
+# socat -V 只探测可执行性；已发出请求后的超时/截断仍按原样报错不重试。
+if [[ -S $socket && $request != *$'\x1e'* && $request != *$'\x1f'* ]] && socat -V >/dev/null 2>&1; then
   saved_ifs=$IFS
   IFS=$'\x1f'
   request="$*"
