@@ -41,7 +41,7 @@ We are interested in exploring alternative native implementations of kan-desktop
   https://github.com/kan-linux/kan-desktop-shell/tree/quattro, track Omarchy desktop shell's quattro branch
 
 - i18n-sync
-  https://github.com/kan-linux/kan-desktop-shell/tree/i18n-sync, track Omarchy desktop shell's i18n-sync
+  https://github.com/kan-linux/kan-desktop-shell/tree/i18n-sync, backup branch
 
 - kan-v0.3.2
   https://github.com/kan-linux/kan-desktop-shell/tree/kan-v0.3.2, the released branch in Kan-Linux v0.3.2
