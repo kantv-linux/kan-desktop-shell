@@ -17,7 +17,7 @@
 
 主要风险:
 
-- 与quickshell 高度绑定, 上游quickshell自2026-10-22日以来已经停止更新 (可能因为quickshell核心作者已经是Omarchy Linux核心成员),因而无法得到与Omarchy Linux完全一致的UX体验(非常典型的例子:两个发行版的核心组件之一都是Hyprland 与quickshell,但是Kan-Linux中存在多显示器上的焦点问题).
+- 与quickshell 高度绑定, 上游quickshell自2026-10-22日以来已经停止更新 (可能因为quickshell核心作者已经是Omarchy Linux核心成员),因而无法得到与Omarchy Linux完全一致的UX体验(非常典型的例子:两个发行版的核心组件之一都是Hyprland 与quickshell,但是Kan-Linux中存在多显示器场景下的焦点问题).
 
 
 Omarchy desktop shell的UI/UX设计对传统Linux桌面是很好的启发:到底什么样的交互设计才是更好的交互设计?传统桌面发行版千篇一律的风格尤其是高度模仿Windows的UI/UX风格就一定好吗?
