@@ -30,7 +30,34 @@ We are interested in exploring alternative native implementations of kan-desktop
 - Over the long term, we may consider a fresh implementation in C++ or Rust. This would let us move away from the upstream codebase while keeping our preferred minimal workflow.
 - Until then, this fork remains our stable desktop solution for Kan-Linux, maintained under the MIT license.
 
+## Screenshots
 
+<!-- desktop -->
+#### desktop
+<img width="1920" height="1080" alt="screenshot-2026-12-12_14-37-51-103" src="https://github.com/user-attachments/assets/ea2ba971-f689-4d41-b0a2-8c540dbfd6ca" />
+
+
+<!-- apps -->
+#### Built-in apps and links
+
+Built-in apps / links
+<img width="1916" height="1028" alt="screenshot-2026-12-12_16-21-05-674" src="https://github.com/user-attachments/assets/5eba9703-48b5-4bff-ba50-526a3335444f" />
+
+
+After manually install Google chrome
+
+<img width="1920" height="1080" alt="screenshot-2026-12-12_16-54-19-383" src="https://github.com/user-attachments/assets/df52e67b-a3e5-4461-9c11-eacbacfc26ea" />
+
+
+<!-- menu -->
+#### desktop menu
+
+<img width="1920" height="1080" alt="screenshot-2026-12-12_16-13-52-938" src="https://github.com/user-attachments/assets/6b1ab27f-ee3e-4edf-88f5-8d90e27f496d" />
+
+<!-- about -->
+
+
+<img width="1920" height="1080" alt="screenshot-2026-12-12_14-38-16-655" src="https://github.com/user-attachments/assets/5152d1db-e426-4c93-9fd9-f6c6d54879cd" />
 
 ## Branches
 
@@ -54,6 +81,9 @@ We are interested in exploring alternative native implementations of kan-desktop
 
 - kan-v0.3.5
   https://github.com/kan-linux/kan-desktop-shell/tree/kan-v0.3.5, the released branch in Kan-Linux v0.3.5
+
+- kan-v0.3.6
+  https://github.com/kan-linux/kan-desktop-shell/tree/kan-v0.3.6, the released branch in Kan-Linux v0.3.6
 
 ## Acknowledgements
 - Thanks to [Omarchy's desktop shell](https://github.com/omacom/omarchy)
