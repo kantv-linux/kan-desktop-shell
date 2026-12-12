@@ -15,6 +15,15 @@ Item {
 
   property var configuredHiddenEntryIds: ({})
   property var desktopHiddenEntryIds: ({})
+  // Maps a desktop id to the X-Omarchy-Dock-Click mode its desktop entry
+  // carries: how a dock click on a running app answers, with a new window
+  // ("new") or one on this workspace if any ("workspace").
+  property var dockClickModes: ({})
+
+  // Maps a desktop id to the version of the package that owns it. Rescanned
+  // each time the app grid opens, since upgrades leave desktop entries alone.
+  property var versions: ({})
+  property var pendingVersions: ({})
 
   // Maps an icon name to a file on disk (e.g. "omacut" -> ".../apps/omacut.svg").
   // Used as a fallback for icons that Qt's themed lookup misses because they were
@@ -74,6 +83,15 @@ Item {
     if (!iconIndexScan.running) iconIndexScan.running = true
   }
 
+  // Kan-Linux has no package manager owning desktop entries, so there is no
+  // version source to scan; the API exists for the app grid's version line.
+  function refreshVersions() {
+  }
+
+  function version(entry) {
+    return ""
+  }
+
   function launch(desktopId, name) {
     var id = String(desktopId || "")
     if (!id) return
@@ -113,15 +131,24 @@ Item {
     root.appsChanged()
   }
 
-  function loadDesktopHiddenEntries(rawText) {
-    var next = ({})
+  function loadDesktopEntryScan(rawText) {
+    var hidden = ({})
+    var dockClicks = ({})
     var lines = String(rawText || "").split(/\n/)
     for (var i = 0; i < lines.length; i++) {
-      var id = root.normalizeDesktopId(lines[i])
-      if (id.length > 0) next[id] = true
+      var fields = lines[i].split("\t")
+      var id = root.normalizeDesktopId(fields[fields.length - 1])
+      if (id.length === 0) continue
+      if (fields[0] === "hidden") hidden[id] = true
+      else if (fields[0] === "dock-click") dockClicks[id] = fields[1]
     }
-    root.desktopHiddenEntryIds = next
+    root.desktopHiddenEntryIds = hidden
+    root.dockClickModes = dockClicks
     root.appsChanged()
+  }
+
+  function dockClickMode(desktopId) {
+    return root.dockClickModes[root.normalizeDesktopId(desktopId)] || ""
   }
 
   function iconIndexScanCommand() {
@@ -152,9 +179,9 @@ Item {
       root.pendingIconIndex[name] = value
   }
 
-  function hiddenEntryScanCommand() {
+  function desktopEntryScanCommand() {
     var desktop = [Quickshell.env("XDG_CURRENT_DESKTOP"), Quickshell.env("XDG_SESSION_DESKTOP"), Quickshell.env("DESKTOP_SESSION")].filter(function(v) { return String(v || "").length > 0 }).join(":")
-    var script = root.omarchyPath + "/shell/services/hidden-entries.sh"
+    var script = root.omarchyPath + "/shell/services/desktop-entries.sh"
     return Util.shellQuote(script) + " " + Util.shellQuote(desktop)
   }
 
@@ -198,10 +225,10 @@ Item {
   // trigger the next one, pinning a core at idle.
   Process {
     id: hiddenEntryScan
-    command: ["bash", "-c", root.hiddenEntryScanCommand()]
+    command: ["bash", "-c", root.desktopEntryScanCommand()]
     stdout: SplitParser { onRead: function(line) { hiddenEntryOutput.text += line + "\n" } }
     onStarted: hiddenEntryOutput.text = ""
-    onExited: root.loadDesktopHiddenEntries(hiddenEntryOutput.text)
+    onExited: root.loadDesktopEntryScan(hiddenEntryOutput.text)
   }
 
   Process {

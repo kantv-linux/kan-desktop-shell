@@ -59,5 +59,23 @@
       ]
     }
   },
+  "dock": {
+    "position": "bottom",
+    "background": "auto",
+    "pinned": [
+      "io.github.lgse.Strata",
+      "omarchy-browser",
+      "Firefox",
+      "foot",
+      "vlc",
+      "imv",
+      "gimp",
+      "org.wireshark.Wireshark",
+      "gmail",
+      "google-maps",
+      "youtube",
+      "x"
+    ]
+  },
   "plugins": []
 }
