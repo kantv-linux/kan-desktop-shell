@@ -55,6 +55,9 @@ We are interested in exploring alternative native implementations of kan-desktop
 - kan-v0.3.5
   https://github.com/kan-linux/kan-desktop-shell/tree/kan-v0.3.5, the released branch in Kan-Linux v0.3.5
 
+- kan-v0.3.6
+  https://github.com/kan-linux/kan-desktop-shell/tree/kan-v0.3.6, the released branch in Kan-Linux v0.3.6
+
 ## Acknowledgements
 - Thanks to [Omarchy's desktop shell](https://github.com/omacom/omarchy)
 - Thanks to the entire Linux community(various tech orgs, such as Redhat(RHEL/Fedora/QEMU), SPI(Debian), Linux Foundation, Linaro, Canonical(Ubuntu), System76(Pop!_OS), UnionTech(Deepin/UOS)... and tech stacks)
