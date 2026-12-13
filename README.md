@@ -41,7 +41,7 @@ Key risks:
 
 The UI/UX design of Omarchy desktop shell offers valuable inspiration for traditional Linux desktops: what constitutes better interaction design? Is the conventional, Windows-like UI/UX adopted by most classic Linux distributions inherently superior?
 
-This codebase is fully open source, allowing straightforward modification and testing within Kan-Linux.
+This repo is fully open source(what you see here is what's running in Kan-Linux), allowing straightforward modification and testing within Kan-Linux.
 
 We welcome C++, Rust and UI/UX specialists to join us.
 We are interested in exploring alternative native implementations of kan-desktop-shell, inspired by the design philosophy of Omarchy desktop shell:
