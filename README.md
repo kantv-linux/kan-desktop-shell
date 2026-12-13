@@ -12,6 +12,19 @@ Kan-desktop-shell(or Kan-Desktop-Shell, or KDS) is the desktop shell of Kan-Linu
 
 After evaluating and researching various Linux desktop environments including GNOME, KDE, [Xfce](https://www.xfce.org/), [LXQt](https://lxqt-project.org/), [Noctalia](https://noctalia.dev/), [Dux Shell](https://duxlabs.dev/), [Pop!_OS COSMIC](https://system76.com/cosmic), [Deepin DDE](https://www.deepin.org/zh/dde/), and [Omarchy desktop shell](https://github.com/omacom/omarchy), we have selected [Omarchy desktop shell](https://github.com/omacom/omarchy) as the default desktop for the current Kan-Linux release.
 
+
+
+```mermaid
+
+graph TD
+    KanLinux["Kan-Linux"] --> KDS["Kan-desktop-shell / KDS"]
+    KDS --> Hyprland["Hyprland<br/>Wayland Compositor"]
+    KDS --> Quickshell["Quickshell"]
+    Quickshell --> QtQuick["Qt Quick"]
+    QtQuick --> Qt["Qt"]
+
+```
+    
 The primary reasons for this choice are as follows:
 - Tasteful desktop shell
 - A user experience that stands apart from desktops on conventional Linux distributions
