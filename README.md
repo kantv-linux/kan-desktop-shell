@@ -26,7 +26,7 @@ graph TD
 
 Hyprland[<a href="https://github.com/kan-linux/Hyprland"         style="text-decoration:none;">Hyprland</a>    </span>];
 
-quickshell[<a href="https://github.com/kan-linux/quickshell"         style="text-decoration:none;">quickshell</a>     <br><span style="font-size:10px;"> QuickShell Github mirror</span>];
+Quickshell[<a href="https://github.com/kan-linux/quickshell"         style="text-decoration:none;"> QuickShell Github mirror</a>   </span>];
 
 
 ```
