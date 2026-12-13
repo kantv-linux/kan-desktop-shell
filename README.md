@@ -23,6 +23,12 @@ graph TD
     Quickshell --> QtQuick["Qt Quick"]
     QtQuick --> Qt["Qt"]
 
+
+Hyprland[<a href="https://github.com/kan-linux/Hyprland"         style="text-decoration:none;">Hyprland</a>    </span>];
+
+quickshell[<a href="https://github.com/kan-linux/quickshell"         style="text-decoration:none;">quickshell</a>     <br><span style="font-size:10px;"> QuickShell Github mirror</span>];
+
+
 ```
     
 The primary reasons for this choice are as follows:
