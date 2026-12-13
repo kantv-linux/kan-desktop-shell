@@ -17,7 +17,7 @@ After evaluating and researching various Linux desktop environments including GN
 ```mermaid
 
 graph TD
-    KanLinux["Kan-Linux"] --> KDS["Kan-desktop-shell / KDS"]
+    KanLinux["Kan-Linux"] --> KDS["Kan-Desktop-Shell / KDS"]
     KDS --> Hyprland["Hyprland<br/>Wayland Compositor"]
     KDS --> Quickshell["Quickshell"]
     Quickshell --> QtQuick["Qt Quick"]
