@@ -75,8 +75,8 @@ After manually install Google chrome
 
 <!-- about -->
 
+<img width="1920" height="1080" alt="screenshot-2026-12-13_09-00-13-617" src="https://github.com/user-attachments/assets/97ec6b14-fa4f-4693-8b0e-475088613732" />
 
-<img width="1920" height="1080" alt="screenshot-2026-12-12_14-38-16-655" src="https://github.com/user-attachments/assets/5152d1db-e426-4c93-9fd9-f6c6d54879cd" />
 
 ## Branches
 
