@@ -37,7 +37,7 @@ The primary reasons for this choice are as follows:
 - Highly flexible and easy to trim down
 
 Key risks:
-- Tightly coupled to Quickshell. Upstream Quickshell has not received updates since 2026-10-22, likely because its core developer is a key member of the Omarchy Linux team. Consequently, we cannot guarantee a UX experience identical to official Omarchy Linux.
+- Tightly coupled to Quickshell. Upstream Quickshell has not received updates since 2026-10-22, likely because its core developer is a key member of the Omarchy Linux team. Consequently, we cannot guarantee a UX experience identical to Omarchy-Linux.
 
 The UI/UX design of Omarchy desktop shell offers valuable inspiration for traditional Linux desktops: what constitutes better interaction design? Is the conventional, Windows-like UI/UX adopted by most classic Linux distributions inherently superior?
 
