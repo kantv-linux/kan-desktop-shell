@@ -117,4 +117,4 @@ This project may include trademarks or logos belonging to third parties. Use of 
 
 Omarchy desktop shell is a tasteful Linux desktop shell by DHH. Read more at [omarchy.org](https://omarchy.org).Omarchy desktop shell is released under the [MIT License](https://opensource.org/licenses/MIT). 
 
-Kan-desktop-shell is released under the [MIT License](https://github.com/kan-linux/kan/blob/master/LICENSE)
+KDS(Kan-Desktop-Shell) is released under the [MIT License](https://github.com/kan-linux/kan/blob/master/LICENSE).
