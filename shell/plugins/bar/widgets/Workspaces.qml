@@ -32,10 +32,19 @@ BarWidget {
     return ids
   }
 
+  // This bar lives on one monitor. Workspace switching and the focused
+  // marker follow that monitor, not whichever output last held keyboard
+  // focus — otherwise clicking "2" on the left screen warps the cursor to
+  // the right screen whenever workspace 2 happens to live there.
+  readonly property string screenName: {
+    var w = root.QsWindow ? root.QsWindow.window : null
+    return w && w.screen ? String(w.screen.name || "") : ""
+  }
+
   // Hyprland socket2 事件流在 runtime dir 被 remount 时会断；
-  // 轮询 activeworkspace 作为兜底，保证点击后焦点能跟着走。
+  // 轮询 monitors 作为兜底，按本 bar 所在显示器取 active workspace，
+  // 保证点击后焦点能跟着走。
   property int polledFocusedId: 1
-  property string pollBuf: ""
   Timer {
     interval: 400
     repeat: true
@@ -45,14 +54,24 @@ BarWidget {
   }
   Process {
     id: wsPoll
-    command: ["hyprctl", "-j", "activeworkspace"]
+    command: ["hyprctl", "-j", "monitors"]
     stdout: StdioCollector {
       waitForEnd: true
       onStreamFinished: {
         try {
-          var obj = JSON.parse(text || "{}")
-          if (obj && obj.id)
-            root.polledFocusedId = obj.id
+          var list = JSON.parse(text || "[]")
+          var name = root.screenName
+          var fallback = 0
+          for (var i = 0; i < list.length; i++) {
+            var ws = list[i].activeWorkspace
+            if (!ws || !ws.id) continue
+            if (name && list[i].name === name) {
+              root.polledFocusedId = ws.id
+              return
+            }
+            if (!fallback) fallback = ws.id
+          }
+          if (fallback) root.polledFocusedId = fallback
         } catch (e) {}
       }
     }
@@ -60,7 +79,11 @@ BarWidget {
 
   function focusWorkspace(id) {
     if (!root.bar) return
-    root.bar.run("hyprctl dispatch " + Util.shellQuote("hl.dsp.focus({ workspace = \"" + id + "\" })"))
+    // Bring the workspace here first (move, not on_current_monitor's swap) so
+    // the other workspaces on this monitor keep their windows instead of
+    // trading places with the other screen. Then switch to it.
+    var ws = String(id)
+    root.bar.run("hyprctl dispatch " + Util.shellQuote("hl.dsp.workspace.move({ workspace = \"" + ws + "\", monitor = \"current\" })") + " >/dev/null; hyprctl dispatch " + Util.shellQuote("hl.dsp.focus({ workspace = \"" + ws + "\" })"))
   }
 
   readonly property real trailingGap: root.vertical ? 0 : Style.spaceReal(1.5)
