@@ -19,17 +19,11 @@ BarWidget {
     return null
   }
 
+  // Product surface is exactly workspaces 1-5. Ids 6+ only come from
+  // Hyprland's gap-plug minting a replacement workspace; surfacing those here
+  // is what made a "6th workspace" appear on the bar.
   function workspaceIds() {
-    var ids = [1, 2, 3, 4, 5]
-    var values = Hyprland.workspaces.values
-
-    for (var i = 0; i < values.length; i++) {
-      var id = values[i].id
-      if (id > 0 && id <= 10 && ids.indexOf(id) === -1) ids.push(id)
-    }
-
-    ids.sort(function(left, right) { return left - right })
-    return ids
+    return [1, 2, 3, 4, 5]
   }
 
   // This bar lives on one monitor. Workspace switching and the focused
@@ -83,7 +77,37 @@ BarWidget {
     // the other workspaces on this monitor keep their windows instead of
     // trading places with the other screen. Then switch to it.
     var ws = String(id)
-    root.bar.run("hyprctl dispatch " + Util.shellQuote("hl.dsp.workspace.move({ workspace = \"" + ws + "\", monitor = \"current\" })") + " >/dev/null; hyprctl dispatch " + Util.shellQuote("hl.dsp.focus({ workspace = \"" + ws + "\" })"))
+    var pre = ""
+
+    // If the target is the other monitor's active and only workspace, the move
+    // below leaves that monitor with none and Hyprland plugs the gap with a
+    // brand-new numbered workspace (createNumbered). Park one of our empty
+    // workspaces over there first so the gap is filled from existing stock and
+    // no 6+ id is minted.
+    var target = root.workspaceById(id)
+    if (target && target.active && target.monitor && target.monitor.name && target.monitor.name !== root.screenName) {
+      var values = Hyprland.workspaces.values
+      var sibling = false
+      var spare = null
+      var spareFallback = null
+      for (var i = 0; i < values.length; i++) {
+        var w = values[i]
+        if (!w || w.id === id || w.id <= 0) continue
+        if (w.monitor && w.monitor.name === target.monitor.name) {
+          sibling = true
+          break
+        }
+        if (!w.active && w.toplevels.values.length === 0) {
+          if (w.id <= 5 && !spare) spare = w
+          else if (!spareFallback) spareFallback = w
+        }
+      }
+      var donor = spare || spareFallback
+      if (!sibling && donor)
+        pre = "hyprctl dispatch " + Util.shellQuote("hl.dsp.workspace.move({ workspace = \"" + String(donor.id) + "\", monitor = \"" + target.monitor.name + "\" })") + " >/dev/null; "
+    }
+
+    root.bar.run(pre + "hyprctl dispatch " + Util.shellQuote("hl.dsp.workspace.move({ workspace = \"" + ws + "\", monitor = \"current\" })") + " >/dev/null; hyprctl dispatch " + Util.shellQuote("hl.dsp.focus({ workspace = \"" + ws + "\" })"))
   }
 
   readonly property real trailingGap: root.vertical ? 0 : Style.spaceReal(1.5)
