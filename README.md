@@ -36,12 +36,29 @@ The primary reasons for this choice are as follows:
 - A user experience that stands apart from desktops on conventional Linux distributions
 - Highly flexible and easy to trim down
 
-Key risks:
-- Tightly coupled to Quickshell. Upstream Quickshell has not received updates since 2026-10-22, likely because its core developer is a key member of the Omarchy-Linux team. Consequently, we cannot guarantee a UX experience identical to Omarchy-Linux.
+## Why we maintain standalone repo
+
+- The upstream Omarchy desktop shell is too heavy and too noise.
+- Omarchy desktop shell is tightly coupled to Quickshell. Upstream Quickshell has not received updates since 2026-10-22, likely because its core developer is a key member of the Omarchy-Linux team. Consequently, we cannot guarantee a UX experience identical to Omarchy-Linux.
+
+- We **respect the work of upstream Omarchy desktop shell and its contributors**. Some of our patches have been verified effective by community members, yet they were not merged upstream. Beyond individual PR outcomes, **our priorities for engineering quality, release cadence, and integration with our desktop stack** differ from the upstream direction.
+
+By maintaining Kan-Desktop-Shell(or KDS) as a standalone open-source project:
+
+- We can merge validated fixes, stability improvements and feature changes that fit Kan‑Linux, without waiting for upstream review decisions.
+- We own our engineering workflow, CI standards and code organization, **aligning with the practices of [llama.cpp](https://github.com/ggml-org/llama.cpp)** and **learning from its engineering workflow**, so we can steadily improve maintainability and quality over time.
+- We welcome external contributors to collaborate here, forming a community around our shared goals.
+
+This is **NOT** a rejection of upstream. We may still send suitable patches to upstream projects when it makes sense for both sides.
+
+This is fully open source and community driven. It is **NOT** affiliated with the original Omarchy desktop shell project.
+
+Kan-Desktop-Shell(or KDS) is fully open source(what you see here is what's running in Kan-Linux), allowing straightforward modification and testing within Kan-Linux.
+
+
+
 
 The UI/UX design of Omarchy desktop shell offers valuable inspiration for traditional Linux desktops: what constitutes better interaction design? Is the conventional, Windows-like UI/UX adopted by most classic Linux distributions inherently superior?
-
-This repo is fully open source(what you see here is what's running in Kan-Linux), allowing straightforward modification and testing within Kan-Linux.
 
 We welcome C++, Rust and UI/UX specialists to join us.
 We are interested in exploring alternative native implementations of kan-desktop-shell, inspired by the design philosophy of Omarchy desktop shell:
@@ -103,6 +120,8 @@ After [install Google chrome via Kan-Agent](https://github.com/kan-linux/kan/dis
 
 - kan-v0.3.6
   https://github.com/kan-linux/kan-desktop-shell/tree/kan-v0.3.6, the released branch in Kan-Linux v0.3.6
+
+
 
 ## Acknowledgements
 - Thanks to [Omarchy's desktop shell](https://github.com/omacom/omarchy)
