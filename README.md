@@ -1,8 +1,3 @@
-<p align="center">
-  <strong>English</strong> |
-  <a href="/docs/README.zh-CN.md">中文</a>
-</p>
-
 # Kan-Desktop-Shell
 
 ## Overview
@@ -62,7 +57,7 @@ The UI/UX design of Omarchy desktop shell offers valuable inspiration for tradit
 
 We welcome C++, Rust and UI/UX specialists to join us.
 We are interested in exploring alternative native implementations of kan-desktop-shell, inspired by the design philosophy of Omarchy desktop shell:
-- kan-desktop-shell is currently a maintained downstream fork of Omarchy desktop shell.
+- kan-desktop-shell is currently a maintained & customized downstream fork of Omarchy desktop shell.
 - Over the long term, we may consider a fresh implementation in C++ or Rust. This would let us move away from the upstream codebase while keeping our preferred minimal workflow.
 - Until then, this fork remains our stable desktop solution for Kan-Linux, maintained under the MIT license.
 
