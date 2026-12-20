@@ -63,7 +63,7 @@ Built-in apps / links
 <img width="1916" height="1028" alt="screenshot-2026-12-12_16-21-05-674" src="https://github.com/user-attachments/assets/5eba9703-48b5-4bff-ba50-526a3335444f" />
 
 
-After manually install Google chrome
+After [install Google chrome via Kan-Agent](https://github.com/kan-linux/kan/discussions/52)(based on [linger](https://github.com/simplexai-labs/linger) + [llama.cpp](https://github.com/ggml-org/llama.cpp))
 
 <img width="1920" height="1080" alt="screenshot-2026-12-12_16-54-19-383" src="https://github.com/user-attachments/assets/df52e67b-a3e5-4461-9c11-eacbacfc26ea" />
 
