@@ -39,9 +39,9 @@ The primary reasons for this choice are as follows:
 ## Why we maintain standalone repo
 
 - The upstream Omarchy desktop shell is too heavy and too noise.
-- Omarchy desktop shell is tightly coupled to Quickshell. Upstream Quickshell has not received updates since 2026-10-22, likely because its core developer is a key member of the Omarchy-Linux team. Consequently, we cannot guarantee a UX experience identical to Omarchy-Linux.
+- The upstream Omarchy desktop shell is tightly coupled to Quickshell. Upstream Quickshell has not received updates since 2026-10-22, likely because its core developer is a key member of the Omarchy-Linux team. Consequently, we cannot guarantee a UX experience identical to Omarchy-Linux.
 
-- We **respect the work of upstream Omarchy desktop shell and its contributors**. Some of our patches have been verified effective by community members, yet they were not merged upstream. Beyond individual PR outcomes, **our priorities for engineering quality, release cadence, and integration with our desktop stack** differ from the upstream direction.
+- We **respect the work of upstream Omarchy desktop shell and its contributors**. Some of our patches have been verified effective by community members or Omarchy bot, yet they were not merged upstream. Beyond individual PR outcomes, **our priorities for engineering quality, release cadence, and integration with our desktop stack** differ from the upstream direction.
 
 By maintaining Kan-Desktop-Shell(or KDS) as a standalone open-source project:
 
