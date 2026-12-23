@@ -60,6 +60,25 @@ stop() {
 }
 trap stop HUP INT TERM
 
+# Single-instance lock shared with start-omarchy-session's direct-spawn
+# fallback. Without it, a quickshell that takes >5s to appear in pgrep (common
+# on real hardware at login) makes the fallback double-spawn, and the two
+# instances clash. Held for this script's lifetime (covers relaunches); the
+# retry absorbs the brief overlap when omarchy-restart-shell starts a
+# replacement before the old launcher has fully exited.
+SHELL_LOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/quickshell-shell.lock"
+if command -v flock >/dev/null 2>&1 && exec 9>"$SHELL_LOCK" 2>/dev/null; then
+    lock_acquired=0
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+        flock -n 9 && { lock_acquired=1; break; }
+        sleep 0.2
+    done
+    if (( !lock_acquired )); then
+        logger -t omarchy-shell "another shell instance holds $SHELL_LOCK, exiting"
+        exit 0
+    fi
+fi
+
 attempts=0
 window_started=$SECONDS
 
