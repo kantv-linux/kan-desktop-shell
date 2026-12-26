@@ -56,23 +56,29 @@ Kan-Desktop-Shell(or KDS) is fully open source(what you see here is what's runni
 The UI/UX design of Omarchy desktop shell offers valuable inspiration for traditional Linux desktops: what constitutes better interaction design? Is the conventional, Windows-like UI/UX adopted by most classic Linux distributions inherently superior?
 
 
+We welcome C++, Rust and UI/UX specialists to join us.
+We are interested in exploring alternative native implementations of kan-desktop-shell, inspired by the design philosophy of Omarchy desktop shell:
+- kan-desktop-shell is currently a maintained & customized downstream fork of Omarchy desktop shell.
+- Over the long term, we may consider a fresh implementation in C++ or Rust. This would let us move away from the upstream codebase while keeping our preferred minimal workflow.
+- Until then, this fork remains our stable desktop solution for Kan-Linux, maintained under the MIT license.
+
 ## Screenshots
 
 <!-- desktop -->
 #### desktop
-<img width="1920" height="1080" alt="screenshot-2026-12-12_14-37-51-103" src="https://github.com/user-attachments/assets/ea2ba971-f689-4d41-b0a2-8c540dbfd6ca" />
+<img width="1920" height="1080" alt="screenshot-2026-12-26_10-24-32-555" src="https://github.com/user-attachments/assets/8d43b053-306f-459b-ab65-d3a0f676eabc" />
 
 
 <!-- apps -->
 #### Built-in apps and links
 
 Built-in apps / links
-<img width="1916" height="1028" alt="screenshot-2026-12-12_16-21-05-674" src="https://github.com/user-attachments/assets/5eba9703-48b5-4bff-ba50-526a3335444f" />
+<img width="1920" height="1080" alt="screenshot-2026-12-26_10-08-27-781" src="https://github.com/user-attachments/assets/60dce3f6-f2dc-40f7-89d2-d3b886dc9d99" />
 
 
-After [install Google chrome via Kan-Agent](https://github.com/kan-linux/kan/discussions/52)(based on [linger](https://github.com/simplexai-labs/linger) + [llama.cpp](https://github.com/ggml-org/llama.cpp))
+After install Google chrome via Kan-Agent
 
-<img width="1920" height="1080" alt="screenshot-2026-12-12_16-54-19-383" src="https://github.com/user-attachments/assets/df52e67b-a3e5-4461-9c11-eacbacfc26ea" />
+<img width="1920" height="1080" alt="screenshot-2026-12-26_07-07-09-574" src="https://github.com/user-attachments/assets/450fd10b-8451-4263-a78c-aa1222d98548" />
 
 
 <!-- menu -->
@@ -81,8 +87,7 @@ After [install Google chrome via Kan-Agent](https://github.com/kan-linux/kan/dis
 <img width="1920" height="1080" alt="screenshot-2026-12-12_16-13-52-938" src="https://github.com/user-attachments/assets/6b1ab27f-ee3e-4edf-88f5-8d90e27f496d" />
 
 <!-- about -->
-
-<img width="1920" height="1080" alt="screenshot-2026-12-13_09-00-13-617" src="https://github.com/user-attachments/assets/97ec6b14-fa4f-4693-8b0e-475088613732" />
+<img width="1920" height="1080" alt="screenshot-2026-12-26_10-32-21-153" src="https://github.com/user-attachments/assets/a99b81dd-abc9-477a-9add-24c5bb842220" />
 
 
 ## Branches
