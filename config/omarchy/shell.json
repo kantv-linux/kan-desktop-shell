@@ -63,8 +63,8 @@
     "background": "auto",
     "pinned": [
       "io.github.lgse.Strata",
-      "omarchy-browser",
       "Firefox",
+      "org.kanlinux.kanbox",
       "foot",
       "vlc",
       "imv",
