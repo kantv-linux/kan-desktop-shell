@@ -101,20 +101,17 @@ After install Google chrome via Kan-Agent
 - i18n-sync
   https://github.com/kan-linux/kan-desktop-shell/tree/i18n-sync, backup branch(refer to https://github.com/kantv-linux/kan-desktop-shell/pull/1)
 
-- kan-v0.3.2
-  https://github.com/kan-linux/kan-desktop-shell/tree/kan-v0.3.2, the released branch in Kan-Linux v0.3.2
-  
-- kan-v0.3.3
-  https://github.com/kan-linux/kan-desktop-shell/tree/kan-v0.3.3, the released branch in Kan-Linux v0.3.3
-
-- kan-v0.3.4
-  https://github.com/kan-linux/kan-desktop-shell/tree/kan-v0.3.4, the released branch in Kan-Linux v0.3.4
-
 - kan-v0.3.5
   https://github.com/kan-linux/kan-desktop-shell/tree/kan-v0.3.5, the released branch in Kan-Linux v0.3.5
 
 - kan-v0.3.6
   https://github.com/kan-linux/kan-desktop-shell/tree/kan-v0.3.6, the released branch in Kan-Linux v0.3.6
+
+- kan-v0.8.9
+  https://github.com/kan-linux/kan-desktop-shell/tree/kan-v0.8.9, the released branch in Kan-Linux v0.8.9
+
+- kan-v0.9.0
+  https://github.com/kan-linux/kan-desktop-shell/tree/kan-v0.9.0, the released branch in Kan-Linux v0.9.0
 
 
 
